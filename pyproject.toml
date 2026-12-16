@@ -9,13 +9,14 @@ authors = ["Satoshi Terasaki <terasakisatoshi.math@gmail.com>"]
 license = "MIT"
 
 [tool.poetry.dependencies]
-python = ">=3.11,<3.12"
+python = ">=3.11.5,<3.12"
 pillow = ">=13.0.0,<14.0.0"
 numpy = "^1.22.0"
 matplotlib = "^3.3.3"
 opencv-python = "^4.5.1"
 
 [tool.poetry.dev-dependencies]
+soupsieve = ">=4.0,<5"
 notebook = ">=6.5.7,<7"
 nbconvert = ">=7.17.2,<8"
 mistune = ">=3.3.3,<4"
@@ -31,7 +32,7 @@ ipywidgets = "^8.1.9"
 jupyter-contrib-nbextensions = "^0.5.1"
 jupyter_nbextensions_configurator = "^0.4.1"
 jupyterlab-code-formatter = "^3.1"
-pytest = "^6.2.2"
+pytest = "^9.0.3"
 autopep8 = "^1.5.6"
 
 [build-system]
