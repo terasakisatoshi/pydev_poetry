@@ -101,9 +101,9 @@ def test_classic_extension_setup_and_prebuilt_lab_extensions(tmp_path):
     env["JUPYTER_CONFIG_DIR"] = str(tmp_path / "config")
     env["JUPYTER_DATA_DIR"] = str(tmp_path / "data")
     commands = [
-        ["contrib", "nbextension", "install", "--user"],
-        ["nbextensions_configurator", "enable", "--user"],
-        ["serverextension", "enable", "jupytext", "--user"],
+        ["jupyter_contrib_nbextensions.application", "install", "--user"],
+        ["jupyter", "nbextensions_configurator", "enable", "--user"],
+        ["jupyter", "serverextension", "enable", "jupytext", "--user"],
     ]
     for extension in (
         "code_prettify/autopep8",
@@ -115,10 +115,10 @@ def test_classic_extension_setup_and_prebuilt_lab_extensions(tmp_path):
         "equation-numbering/main",
         "execute_time/ExecuteTime",
     ):
-        commands.append(["nbextension", "enable", extension, "--user"])
+        commands.append(["jupyter", "nbextension", "enable", extension, "--user"])
     for command in commands:
         subprocess.run(
-            [sys.executable, "-m", "jupyter", *command],
+            [sys.executable, "-m", *command],
             check=True,
             capture_output=True,
             text=True,

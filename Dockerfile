@@ -72,7 +72,7 @@ RUN poetry env use /opt/python311/bin/python3.11 && \
     echo Done
 
 # Install/enable extension for Jupyter Notebook users
-RUN poetry run jupyter contrib nbextension install --user && \
+RUN poetry run python -m jupyter_contrib_nbextensions.application install --user && \
     poetry run jupyter nbextensions_configurator enable --user && \
     # enable extensions what you want
     poetry run jupyter serverextension enable jupytext --user && \
